@@ -123,3 +123,28 @@ if len(crudo) == 0:
     st.stop()
 
 df = limpiar(crudo)
+
+
+with st.sidebar:
+    st.header("Filtros")
+    anios = st.slider("Estreno entre", 2010, 2024, (2010, 2024))
+    elegidos = st.multiselect("Genero", sorted(df["genero"].unique()), placeholder="Todos los generos")
+    votos_min = st.number_input("Votos minimos", min_value=100, value=100, step=500)
+    st.caption("Fuente: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.")
+
+f = df[df["anio"].between(anios[0], anios[1]) & (df["votos"] >= votos_min)]
+if len(elegidos) > 0:
+    f = f[f["genero"].isin(elegidos)]
+
+if len(f) == 0:
+    st.warning("No hay peliculas con esos filtros. Prueba con otro rango, otro genero o menos votos minimos.")
+    st.stop()
+
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Peliculas", len(f))
+c2.metric("Calificacion promedio", f"{f['calificacion'].mean():.2f}")
+c3.metric("Mediana de votos", f"{f['votos'].median():,.0f}")
+c4.metric("Genero mas comun", f["genero"].value_counts().index[0])
+
+st.divider()
