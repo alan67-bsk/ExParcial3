@@ -166,7 +166,10 @@ with izq1:
     ax.spines[["top", "right"]].set_visible(False)
     st.pyplot(fig)
     plt.close(fig)
-    st.caption(f"{bajas} peliculas quedan abajo de 5 puntos.")
+    if bajas == 1:
+        st.caption("Solo 1 pelicula queda abajo de 5 puntos.")
+    else:
+        st.caption(f"{bajas} peliculas quedan abajo de 5 puntos.")
 
 
 with der1:
@@ -227,7 +230,7 @@ with der2:
     promedio = f["calificacion"].mean()
     fig, ax = plt.subplots(figsize=(6, 3.6))
     ax.axhline(promedio, color=GRIS, linestyle="--")
-    ax.text(por_anio.index[0], promedio + 0.2, f"promedio general {promedio:.1f}", color="#555555")
+    ax.text(por_anio.index[0], promedio - 0.4, f"promedio general {promedio:.1f}", color="#555555", va="top")
     ax.plot(por_anio.index, por_anio.values, color=AZUL, marker="o", linewidth=2)
     ax.set_ylim(0, 10)
     ax.set_xticks(por_anio.index)
